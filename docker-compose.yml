@@ -1,0 +1,44 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: intelliheart-postgres
+    environment:
+      POSTGRES_DB: intelliheart
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env (see .env.example)}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  ml_service:
+    build:
+      context: ./ml_service
+    container_name: intelliheart-ml
+    environment:
+      LLM_ENABLED: ${LLM_ENABLED:-true}
+      LLM_API_URL: ${LLM_API_URL:-https://api.openai.com/v1}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+    ports:
+      - "8000:8000"
+
+  backend:
+    build:
+      context: ./backend
+    container_name: intelliheart-backend
+    environment:
+      POSTGRES_URL: jdbc:postgresql://postgres:5432/intelliheart
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env (see .env.example)}
+      ML_SERVICE_URL: http://ml_service:8000
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_BOT_USERNAME: ${TELEGRAM_BOT_USERNAME:-}
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+      - ml_service
+
+volumes:
+  postgres_data:
