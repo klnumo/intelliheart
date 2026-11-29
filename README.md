@@ -140,9 +140,7 @@ CI ([`ci.yml`](.github/workflows/ci.yml)) runs the backend tests, builds the deb
 
 ## My role
 
-Team project.
-
-> TODO: describe what you personally did (for example: which screens, backend modules or the ML service), and list your teammates with their consent.
+Team project (university course, 2026).
 
 ## Кратко на русском
 
