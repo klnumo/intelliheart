@@ -11,7 +11,7 @@ A patient-side mobile health service: native Android app in Kotlin (Jetpack Comp
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-336791)
 [![CI](https://github.com/klnumo/intelliheart/actions/workflows/ci.yml/badge.svg)](https://github.com/klnumo/intelliheart/actions/workflows/ci.yml)
 
-University team project (6th semester, KazNU). MVP level: good for a demo, not for production use with real medical data.
+University project (6th semester, KazNU). MVP level: good for a demo, not for production use with real medical data.
 
 This is a student project inspired by DAMUMED; it is not affiliated with or endorsed by DAMUMED or its owners.
 
@@ -140,11 +140,11 @@ CI ([`ci.yml`](.github/workflows/ci.yml)) runs the backend tests, builds the deb
 
 ## My role
 
-Team project (university course, 2026).
+University course project (2026). I developed all parts of it myself: the Android app (Kotlin, Jetpack Compose), the Spring Boot backend, the FastAPI ML service with the intent classifier, and the Docker Compose setup.
 
 ## Кратко на русском
 
-IntelliHeart — учебный командный проект: мобильный медицинский сервис для пациента (вдохновлён DAMUMED, не связан с ним).
+IntelliHeart — учебный проект (всё разработал сам): мобильный медицинский сервис для пациента (вдохновлён DAMUMED, не связан с ним).
 Android-клиент на Kotlin и Jetpack Compose, backend на Kotlin + Spring Boot 3 и PostgreSQL, ML-сервис на FastAPI.
 Запись к врачу, медкарта, анализы с PDF, напоминания, вызов врача на дом, чат поддержки и голосовой помощник на казахском и русском.
 Запуск backend-части: `cp .env.example .env && docker compose up --build`, приложение открывается в Android Studio.
